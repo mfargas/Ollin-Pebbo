@@ -1,0 +1,4 @@
+# This is a placeholder for the fallback.png sprite sheet
+# You'll need to create a 64x64 or 128x64 (4 frames) or 256x64 (6 frames) PNG sprite sheet
+# The image should be pixel art style to maintain the 8-bit aesthetic
+# Place your actual sprite sheet here before building

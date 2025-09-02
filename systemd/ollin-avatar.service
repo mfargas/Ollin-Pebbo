@@ -1,0 +1,17 @@
+[Unit]
+Description=Ollin Avatar (openFrameworks)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/of_v0.12.0_linuxarmv7l_release/apps/myApps/ollin-avatar-pi/bin
+Environment=OLLIN_SUPABASE_REST_URL=https://YOUR-PROJECT.supabase.co/rest/v1/api.avatar_state?user_id=eq.USER_UUID&select=version,sprite_url,frame_w,frame_h,frames,fps&limit=1
+Environment=OLLIN_SUPABASE_API_KEY=YOUR_SUPABASE_ANON_KEY
+# Optional short-lived JWT scoped to the user (recommended):
+Environment=OLLIN_BEARER=Bearer YOUR_USER_JWT
+ExecStart=/home/pi/of_v0.12.0_linuxarmv7l_release/apps/myApps/ollin-avatar-pi/bin/ollin-avatar-pi
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
